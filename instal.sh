@@ -501,10 +501,12 @@ cmd_upgrade_all() {
 
     if resolve_brew; then
         b="$(installed_list_brew)"
-        "$BREW_BIN" update >/dev/null 2>&1
-        "$BREW_BIN" upgrade >/dev/null 2>&1
-        a="$(installed_list_brew)"
-        diff_and_report brew "$b" "$a" "" 0 && any=1
+        if [ -n "$b" ]; then
+            "$BREW_BIN" update >/dev/null 2>&1
+            "$BREW_BIN" upgrade >/dev/null 2>&1
+            a="$(installed_list_brew)"
+            diff_and_report brew "$b" "$a" "" 0 && any=1
+        fi
     fi
 
     if command -v npm >/dev/null 2>&1; then
